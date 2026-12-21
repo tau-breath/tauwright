@@ -9,3 +9,9 @@ Patchright is maintained by its upstream authors and is licensed under the Apach
 - Upstream copyright: © Vinyzu
 
 TAURIGHT does not claim ownership of Patchright or its upstream patches.
+
+Turbo-style batched form and delta snapshot interfaces were inspired by turbo-browser-mcp (MIT).
+- Project: https://github.com/Tthanh2k6/turbo-browser-mcp
+- Author: Trung Thanh Tran, copyright (c) 2026
+- License: MIT (https://github.com/Tthanh2k6/turbo-browser-mcp/blob/main/LICENSE)
+- Implementation: independently adapted for TAURIGHT's existing Patchright session and page model; no upstream source modules copied verbatim.
