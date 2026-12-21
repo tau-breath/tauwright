@@ -5,6 +5,7 @@ import { z } from "zod";
 import { cpSync, existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { taurightPaths } from "../src/core/paths.mjs";
+import { turboInspect, turboFill, turboBatch } from "../src/core/turbo.mjs";
 
 const { TaurightBrowser } = await import("../src/core/session.mjs");
 
@@ -309,6 +310,61 @@ server.registerTool("browser_close", {
   const name = sessionName(session);
   return text({ session: name, closed: await closeSession(name) });
 }));
+
+server.registerTool("browser_turbo_inspect", {
+  title: "Turbo compact snapshot or delta",
+  description: "Return compact current page or just changes since the preceding turbo snapshot.",
+  inputSchema: {
+    session: sessionField,
+    only_changed: z.boolean().optional(),
+    max_chars: z.number().int().min(200).max(100000).optional(),
+  },
+}, wrap(async ({session, only_changed, max_chars}) =>
+  text(await turboInspect(await browser(session), {onlyChanged: !!only_changed, maxChars: max_chars ?? 6000}))
+));
+
+server.registerTool("browser_turbo_fill", {
+  title: "Turbo multiple form fields",
+  description: "Fill multiple numbered elements in one browser call; does not submit forms.",
+  inputSchema: {
+    session: sessionField,
+    fields: z.array(z.object({
+      element: z.number().int().min(0),
+      value: z.string().optional(),
+      option: z.string().optional(),
+      file: z.string().optional(),
+    })).min(1).max(50),
+  },
+}, wrap(async ({session, fields}) => text(await turboFill(await browser(session), fields))));
+
+server.registerTool("browser_turbo_batch", {
+  title: "Turbo sequential actions",
+  description: "Run multiple page actions in a single model call. Submit-like clicks are guarded unless explicitly allowed.",
+  inputSchema: {
+    session: sessionField,
+    steps: z.array(z.object({
+      action: z.enum(["open","inspect","fill","click","type","press_enter","press_key","select","hover","scroll","back","forward"]),
+      url: z.string().optional(),
+      element: z.number().int().min(0).optional(),
+      value: z.string().optional(),
+      key: z.string().optional(),
+      onlyChanged: z.boolean().optional(),
+      fields: z.array(z.object({
+        element: z.number().int().min(0),
+        value: z.string().optional(),
+        option: z.string().optional(),
+        file: z.string().optional(),
+      })).optional(),
+    })).min(1).max(30),
+    allow_submit: z.boolean().optional(),
+    return_snapshot: z.boolean().optional(),
+    max_chars: z.number().int().min(200).max(100000).optional(),
+  },
+}, wrap(async ({session,steps,allow_submit,return_snapshot,max_chars}) =>
+  text(await turboBatch(await browser(session), steps, {
+    allowSubmit: !!allow_submit, returnSnapshot: !!return_snapshot, maxChars: max_chars ?? 6000,
+  }))
+));
 
 const shutdown = async () => {
   await Promise.allSettled([...sessions.keys()].map(closeSession));
