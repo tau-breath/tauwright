@@ -11,9 +11,9 @@
   <a href="README.hi.md">हिन्दी</a>
 </p>
 
-# TAURIGHT
+# TAUWRIGHT
 
-TAURIGHT — это браузерный MCP с постоянными многосессионными профилями, построенный на Patchright.
+TAUWRIGHT — это браузерный MCP с постоянными многосессионными профилями, построенный на Patchright.
 
 Публичная среда выполнения не зависит от внешней модели: снимки страниц, нумерация элементов, действия, вкладки, сессии, работа с профилями и управление обновлениями выполняются локально без удалённой модели принятия решений.
 
@@ -32,15 +32,15 @@ https://github.com/dpa-network/welecome
 
 ---
 
-## Зачем TAURIGHT
+## Зачем TAUWRIGHT
 
-TAURIGHT рассчитан не только на одноразовые скрипты, а на браузерную работу, где состояние должно сохраняться: авторизованные сессии, длительная автоматизация, повторяемые рабочие процессы, browser agents, QA, monitoring и сайты, которые по-разному реагируют на обычный Playwright.
+TAUWRIGHT рассчитан не только на одноразовые скрипты, а на браузерную работу, где состояние должно сохраняться: авторизованные сессии, длительная автоматизация, повторяемые рабочие процессы, browser agents, QA, monitoring и сайты, которые по-разному реагируют на обычный Playwright.
 
-| Возможность | Что даёт TAURIGHT |
+| Возможность | Что даёт TAUWRIGHT |
 | --- | --- |
 | Меньше сигналов автоматизации | Наследует Chromium-патчи Patchright и запускает Chrome без обычного `--enable-automation` |
 | Постоянная браузерная идентичность | cookies, local storage, sessions, extensions и обычное состояние браузера сохраняются в persistent profile |
-| Параллельность одного профиля | persistent lane позволяют нескольким TAURIGHT sessions происходить из одного canonical profile без конфликта Chrome profile lock |
+| Параллельность одного профиля | persistent lane позволяют нескольким TAUWRIGHT sessions происходить из одного canonical profile без конфликта Chrome profile lock |
 | Обычный Chrome по умолчанию | Использует установленный Chrome channel вместо специальной сборки браузера |
 | Локальные snapshots | Видимый текст и пронумерованные интерактивные элементы создаются локально без remote model/API |
 | Богатые действия | click, type, key, select, hover, right-click, drag/drop, upload, scroll, back/forward, screenshot |
@@ -51,15 +51,15 @@ TAURIGHT рассчитан не только на одноразовые скр
 
 ## Снижение сигналов обнаружения
 
-TAURIGHT наследует патчи Patchright, уменьшающие ряд Chromium-сигналов, характерных для stock Playwright. Это **снижение сигналов, а не универсальная гарантия обхода любого сайта**.
+TAUWRIGHT наследует патчи Patchright, уменьшающие ряд Chromium-сигналов, характерных для stock Playwright. Это **снижение сигналов, а не универсальная гарантия обхода любого сайта**.
 
 - Patchright избегает типичного CDP leak `Runtime.enable`, используя isolated execution contexts для JavaScript evaluation.
 - Patchright избегает CDP signal `Console.enable`; обычная console-функциональность Playwright из-за этого ограничена.
-- TAURIGHT запускает Chromium-family browsers с `--disable-blink-features=AutomationControlled` и исключает стандартный аргумент Playwright `--enable-automation`.
+- TAUWRIGHT запускает Chromium-family browsers с `--disable-blink-features=AutomationControlled` и исключает стандартный аргумент Playwright `--enable-automation`.
 - По умолчанию используется установленный Google Chrome channel без подмены user-agent и без искусственного fingerprint profile.
 - persistent profile сохраняет обычное состояние браузера вместо создания новой automation identity для каждой задачи.
 
-Системы обнаружения также могут учитывать IP reputation, network/TLS characteristics, account history, behavior, browser version и site-specific signals. Поэтому TAURIGHT не обещает, что любой сайт или anti-bot system всегда примет автоматизированный трафик.
+Системы обнаружения также могут учитывать IP reputation, network/TLS characteristics, account history, behavior, browser version и site-specific signals. Поэтому TAUWRIGHT не обещает, что любой сайт или anti-bot system всегда примет автоматизированный трафик.
 
 ## Возможности браузера
 
@@ -88,35 +88,35 @@ TAURIGHT наследует патчи Patchright, уменьшающие ряд
 - Постоянные именованные браузерные сессии
 - Одновременные сессии одного логического профиля через постоянные lane
 - Управление tabs, reload, wait, screenshot, keyboard, drag/drop, upload, select и navigation
-- Версия Patchright фиксируется и тестируется для каждого релиза TAURIGHT
+- Версия Patchright фиксируется и тестируется для каждого релиза TAUWRIGHT
 - Профили хранятся вне каталога пакета/установки, поэтому обновления пакета и Patchright не удаляют состояние входа
 - Локальное сканирование страницы: snapshots и прямые действия не требуют удалённого сервиса решений
-- Самодостаточная Git-отслеживаемая среда: TAURIGHT и проверенные браузерные зависимости обновляются вместе
+- Самодостаточная Git-отслеживаемая среда: TAUWRIGHT и проверенные браузерные зависимости обновляются вместе
 
 ## Установка
 
 ### Портативный релиз Windows
 
-Официальный канал распространения TAURIGHT — **GitHub Releases**.
+Официальный канал распространения TAUWRIGHT — **GitHub Releases**.
 
-1. Скачайте `TAURIGHT-vX.Y.Z-win-x64.zip` из последнего GitHub Release.
+1. Скачайте `TAUWRIGHT-vX.Y.Z-win-x64.zip` из последнего GitHub Release.
 2. При необходимости проверьте прилагаемый файл `.sha256`.
 3. Распакуйте архив в любое место.
-4. Запустите `TAURIGHT.cmd`.
+4. Запустите `TAUWRIGHT.cmd`.
 
-Портативный архив включает Node runtime и проверенные runtime-зависимости TAURIGHT. Учётная запись package registry, глобальная установка пакетов и publish/login flow не требуются.
+Портативный архив включает Node runtime и проверенные runtime-зависимости TAUWRIGHT. Учётная запись package registry, глобальная установка пакетов и publish/login flow не требуются.
 
 ### Git checkout
 
-TAURIGHT напрямую отслеживает проверенные runtime-зависимости в репозитории, поэтому для Git checkout не нужен шаг установки через registry. При обнаружении `.git` checkout файл `TAURIGHT.cmd` перед запуском выполняет безопасный `git pull --ff-only`, чтобы код TAURIGHT и проверенный Patchright runtime обновлялись вместе. Если fast-forward невозможен, TAURIGHT сохраняет текущий проверенный runtime и запускается нормально.
+TAUWRIGHT напрямую отслеживает проверенные runtime-зависимости в репозитории, поэтому для Git checkout не нужен шаг установки через registry. При обнаружении `.git` checkout файл `TAUWRIGHT.cmd` перед запуском выполняет безопасный `git pull --ff-only`, чтобы код TAUWRIGHT и проверенный Patchright runtime обновлялись вместе. Если fast-forward невозможен, TAUWRIGHT сохраняет текущий проверенный runtime и запускается нормально.
 
 `package.json` сохраняется как metadata runtime-зависимостей, а не как контракт распространения через registry. Официальные релизы собираются из той же Git-отслеживаемой среды и публикуются как assets GitHub Release.
 
-Если через `PATCHRIGHT_CHANNEL` не выбран другой поддерживаемый Patchright канал, TAURIGHT использует браузерный канал по умолчанию.
+Если через `PATCHRIGHT_CHANNEL` не выбран другой поддерживаемый Patchright канал, TAUWRIGHT использует браузерный канал по умолчанию.
 
 ## Постоянные данные
 
-По умолчанию TAURIGHT хранит постоянные пользовательские данные вне каталога установки пакета:
+По умолчанию TAUWRIGHT хранит постоянные пользовательские данные вне каталога установки пакета:
 
 - Windows: `%LOCALAPPDATA%\TAURIGHT`
 - macOS: `~/Library/Application Support/TAURIGHT`
@@ -146,9 +146,9 @@ session=worker-c profile_key=my-profile
 
 ## Политика обновления зависимостей
 
-TAURIGHT **не** запрашивает package registry и не изменяет зависимости при запуске.
+TAUWRIGHT **не** запрашивает package registry и не изменяет зависимости при запуске.
 
-Каждый релиз TAURIGHT фиксирует версию Patchright, протестированную вместе с этим релизом. Проверенный runtime коммитится вместе с самим TAURIGHT, поэтому один Git fast-forward одновременно обновляет приложение и браузерный runtime. Браузерные профили и persistent lane находятся вне каталога приложения, поэтому замена или обновление TAURIGHT не удаляет состояние входа.
+Каждый релиз TAUWRIGHT фиксирует версию Patchright, протестированную вместе с этим релизом. Проверенный runtime коммитится вместе с самим TAUWRIGHT, поэтому один Git fast-forward одновременно обновляет приложение и браузерный runtime. Браузерные профили и persistent lane находятся вне каталога приложения, поэтому замена или обновление TAUWRIGHT не удаляет состояние входа.
 
 ## Инструменты MCP
 
@@ -173,40 +173,40 @@ TAURIGHT **не** запрашивает package registry и не изменяе
 
 ## Быстрая конфигурация MCP
 
-Запуск TAURIGHT через stdio:
+Запуск TAUWRIGHT через stdio:
 
 ```json
 {
   "mcpServers": {
-    "tauright": {
+    "tauwright": {
       "command": "node",
-      "args": ["/absolute/path/to/TAURIGHT/bin/tauright-mcp.mjs"]
+      "args": ["/absolute/path/to/TAUWRIGHT/bin/tauright-mcp.mjs"]
     }
   }
 }
 ```
 
-Для портативного релиза Windows можно указать в MCP-конфигурации распакованный `TAURIGHT.cmd` либо напрямую встроенный runtime и `bin/tauright-mcp.mjs`.
+Для портативного релиза Windows можно указать в MCP-конфигурации распакованный `TAUWRIGHT.cmd` либо напрямую встроенный runtime и `bin/tauright-mcp.mjs`.
 
 ## Состояние проекта
 
-Текущая версия TAURIGHT — **0.2.x**. Сессии, lane, постоянство профилей, управление вкладками, snapshots, действия, screenshots и обновления фиксированного для релиза Patchright runtime используются и проверяются в реальных рабочих процессах.
+Текущая версия TAUWRIGHT — **0.2.x**. Сессии, lane, постоянство профилей, управление вкладками, snapshots, действия, screenshots и обновления фиксированного для релиза Patchright runtime используются и проверяются в реальных рабочих процессах.
 
 В публичном репозитории приветствуются issue и сфокусированные pull request.
 
 ## Upstream
 
-TAURIGHT использует **Patchright** как зависимость для автоматизации браузера. Patchright поддерживается независимо и распространяется по лицензии Apache-2.0. Атрибуция приведена в `THIRD_PARTY_NOTICES.md`.
+TAUWRIGHT использует **Patchright** как зависимость для автоматизации браузера. Patchright поддерживается независимо и распространяется по лицензии Apache-2.0. Атрибуция приведена в `THIRD_PARTY_NOTICES.md`.
 
 ## Распространение
 
-TAURIGHT распространяется как проект **TAU-BREATH** под **TAU GROUP / DPA.network**.
+TAUWRIGHT распространяется как проект **TAU-BREATH** под **TAU GROUP / DPA.network**.
 
 ### Политика распространения: только GitHub Releases
 
-**TAURIGHT не использует npm как канал распространения.**
+**TAUWRIGHT не использует npm как канал распространения.**
 
-Мы намеренно избегаем публикации, ориентированной на registry, из-за рисков цепочки поставок ПО, трения при аутентификации и ненужной зависимости от дополнительного publish gate. Канонический публичный исходный код и release artifacts TAURIGHT находятся на GitHub; портативные архивы и SHA-256 checksum публикуются через GitHub Releases.
+Мы намеренно избегаем публикации, ориентированной на registry, из-за рисков цепочки поставок ПО, трения при аутентификации и ненужной зависимости от дополнительного publish gate. Канонический публичный исходный код и release artifacts TAUWRIGHT находятся на GitHub; портативные архивы и SHA-256 checksum публикуются через GitHub Releases.
 
 **Без npm publishing. Без runtime registry checks. GitHub Releases — канонический канал распространения.**
 

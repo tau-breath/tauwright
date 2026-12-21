@@ -7,6 +7,10 @@ import { resolve } from "node:path";
 import { taurightPaths } from "../src/core/paths.mjs";
 import { turboInspect, turboFill, turboBatch } from "../src/core/turbo.mjs";
 
+// Accept new branded environment settings, keeping existing configurations and profile storage.
+for (const [key, value] of Object.entries(process.env)) {
+  if (key.startsWith("TAUWRIGHT_")) process.env["TAURIGHT_" + key.slice(10)] = value;
+}
 const { TaurightBrowser } = await import("../src/core/session.mjs");
 
 const sessions = new Map();
@@ -98,11 +102,11 @@ async function tabInfo(browserInstance) {
   })));
 }
 
-const server = new McpServer({ name: "tauright", version: "0.2.1" });
-const sessionField = z.string().optional().describe("Named TAURIGHT session; omitted = active session");
+const server = new McpServer({ name: "tauwright", version: "0.2.1" });
+const sessionField = z.string().optional().describe("Named TAUWRIGHT session; omitted = active session");
 
 server.registerTool("browser_session_create", {
-  title: "Create TAURIGHT session",
+  title: "Create TAUWRIGHT session",
   description: "Create/reuse a persistent browser session. profile_key creates a persistent lane cloned once from one shared canonical profile, allowing the same logical profile to run concurrently without Chrome profile-lock collisions.",
   inputSchema: {
     session: z.string(),
@@ -128,7 +132,7 @@ server.registerTool("browser_session_create", {
 }));
 
 server.registerTool("browser_sessions", {
-  title: "List TAURIGHT sessions",
+  title: "List TAUWRIGHT sessions",
   description: "List active sessions. Persistent profiles/lanes remain on disk after a session closes.",
   inputSchema: {},
 }, wrap(async () => text({
@@ -148,7 +152,7 @@ server.registerTool("browser_sessions", {
 })));
 
 server.registerTool("browser_session_use", {
-  title: "Use TAURIGHT session",
+  title: "Use TAUWRIGHT session",
   description: "Set the active named session used by calls that omit session.",
   inputSchema: { session: z.string() },
 }, wrap(async ({ session }) => {
@@ -159,7 +163,7 @@ server.registerTool("browser_session_use", {
 }));
 
 server.registerTool("browser_session_close", {
-  title: "Close TAURIGHT session",
+  title: "Close TAUWRIGHT session",
   description: "Close one browser process/context without deleting its persistent profile or lane.",
   inputSchema: { session: sessionField },
 }, wrap(async ({ session }) => {
@@ -170,7 +174,7 @@ server.registerTool("browser_session_close", {
 }));
 
 server.registerTool("browser_status", {
-  title: "TAURIGHT status",
+  title: "TAUWRIGHT status",
   description: "Show session, tabs, profile persistence and Patchright stable-update status.",
   inputSchema: { session: sessionField },
 }, wrap(async ({ session }) => {
@@ -205,7 +209,7 @@ server.registerTool("browser_open", {
 
 server.registerTool("browser_snapshot", {
   title: "Fast page snapshot",
-  description: "Compact visible text and numbered interactive elements using TAURIGHT's local page scanner. No model/API call.",
+  description: "Compact visible text and numbered interactive elements using TAUWRIGHT's local page scanner. No model/API call.",
   inputSchema: { session: sessionField },
 }, wrap(async ({ session }) => text(await (await browser(session)).snapshotText())));
 

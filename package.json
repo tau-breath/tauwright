@@ -1,5 +1,5 @@
 {
-  "name": "tauright",
+  "name": "tauwright",
   "version": "0.2.1",
   "private": true,
   "type": "commonjs",
@@ -8,10 +8,10 @@
   "homepage": "https://dpa.network",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tau-breath/tauright.git"
+    "url": "git+https://github.com/tau-breath/tauwright.git"
   },
   "bugs": {
-    "url": "https://github.com/tau-breath/tauright/issues"
+    "url": "https://github.com/tau-breath/tauwright/issues"
   },
   "keywords": [
     "browser-automation",
@@ -20,7 +20,7 @@
     "persistent-profile",
     "multi-session",
     "browser",
-    "tauright",
+    "tauwright",
     "dpa"
   ],
   "main": "bin/tauright-mcp.mjs",

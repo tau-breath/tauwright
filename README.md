@@ -11,9 +11,9 @@
   <a href="README.hi.md">हिन्दी</a>
 </p>
 
-# TAURIGHT
+# TAUWRIGHT
 
-TAURIGHT is a persistent multi-session browser MCP built on Patchright.
+TAUWRIGHT is a persistent multi-session browser MCP built on Patchright.
 
 The public runtime is model-free: page snapshots, element numbering, actions, tabs, sessions, profile handling, and update management run locally without an external decision-model dependency.
 
@@ -32,15 +32,15 @@ https://github.com/dpa-network/welecome
 
 ---
 
-## Why TAURIGHT
+## Why TAUWRIGHT
 
-TAURIGHT is designed for browser work that has to survive beyond a one-shot script: authenticated sessions, long-running automation, repeated operator workflows, browser agents, QA, monitoring, and sites that react differently to stock Playwright automation.
+TAUWRIGHT is designed for browser work that has to survive beyond a one-shot script: authenticated sessions, long-running automation, repeated operator workflows, browser agents, QA, monitoring, and sites that react differently to stock Playwright automation.
 
-| Capability | What TAURIGHT provides |
+| Capability | What TAUWRIGHT provides |
 | --- | --- |
 | Reduced automation signals | Inherits Patchright's Chromium driver patches and launches Chrome without Playwright's usual `--enable-automation` flag |
 | Real persistent identity | Cookies, local storage, sessions, extensions, and normal browser state can live in a persistent profile |
-| Same-profile concurrency | Persistent lanes let multiple TAURIGHT sessions originate from the same canonical profile without fighting over Chrome's profile lock |
+| Same-profile concurrency | Persistent lanes let multiple TAUWRIGHT sessions originate from the same canonical profile without fighting over Chrome's profile lock |
 | Real Chrome by default | Uses the installed Chrome channel by default instead of requiring a special browser build |
 | Local snapshots | Compact visible text and numbered interactive elements are generated locally with no remote model/API call |
 | Rich interaction | Click, type, key presses, select, hover, right-click, drag/drop, upload, scrolling, back/forward, screenshots |
@@ -51,19 +51,19 @@ TAURIGHT is designed for browser work that has to survive beyond a one-shot scri
 
 ## Detection resistance
 
-TAURIGHT inherits Patchright's Chromium-side reduction of several signals commonly exposed by stock Playwright. This is **signal reduction, not a universal bypass guarantee**.
+TAUWRIGHT inherits Patchright's Chromium-side reduction of several signals commonly exposed by stock Playwright. This is **signal reduction, not a universal bypass guarantee**.
 
 - Patchright avoids the common CDP `Runtime.enable` leak by using isolated execution contexts for JavaScript evaluation.
 - Patchright avoids the `Console.enable` CDP signal. One trade-off is that normal Playwright console functionality is limited.
-- TAURIGHT launches Chromium-family browsers with `--disable-blink-features=AutomationControlled` and removes Playwright's default `--enable-automation` argument.
-- TAURIGHT uses a normal installed Google Chrome channel by default and does not inject a fake user-agent or synthetic fingerprint profile.
+- TAUWRIGHT launches Chromium-family browsers with `--disable-blink-features=AutomationControlled` and removes Playwright's default `--enable-automation` argument.
+- TAUWRIGHT uses a normal installed Google Chrome channel by default and does not inject a fake user-agent or synthetic fingerprint profile.
 - Persistent profiles preserve ordinary browser state instead of recreating a fresh automation identity for every task.
 
-Detection systems can also use IP reputation, network/TLS characteristics, account history, behavior, browser version, and site-specific signals. TAURIGHT therefore does not claim that every site or anti-bot system will always accept automated traffic.
+Detection systems can also use IP reputation, network/TLS characteristics, account history, behavior, browser version, and site-specific signals. TAUWRIGHT therefore does not claim that every site or anti-bot system will always accept automated traffic.
 
 ## Browser capabilities
 
-TAURIGHT exposes the parts people usually need from a practical browser automation layer:
+TAUWRIGHT exposes the parts people usually need from a practical browser automation layer:
 
 - persistent headed or headless Chrome sessions
 - multiple named sessions running in parallel
@@ -90,35 +90,35 @@ TAURIGHT exposes the parts people usually need from a practical browser automati
 - Persistent named browser sessions
 - Multiple concurrent sessions from the same logical profile through persistent lanes
 - Tabs, reload, wait, screenshots, keyboard, drag/drop, upload, select, and navigation controls
-- Patchright version pinned and tested as part of each TAURIGHT release
+- Patchright version pinned and tested as part of each TAUWRIGHT release
 - Profiles stored outside the package/install directory so package and Patchright updates do not remove logins
 - Local page scanning: no remote decision service is required for snapshots or direct actions
-- Self-contained Git-tracked runtime: TAURIGHT and its verified browser dependencies advance together
+- Self-contained Git-tracked runtime: TAUWRIGHT and its verified browser dependencies advance together
 
 ## Install
 
 ### Windows portable release
 
-TAURIGHT's canonical distribution channel is **GitHub Releases**.
+TAUWRIGHT's canonical distribution channel is **GitHub Releases**.
 
-1. Download `TAURIGHT-vX.Y.Z-win-x64.zip` from the latest GitHub Release.
+1. Download `TAUWRIGHT-vX.Y.Z-win-x64.zip` from the latest GitHub Release.
 2. Optionally verify the accompanying `.sha256` file.
 3. Extract the archive anywhere.
-4. Run `TAURIGHT.cmd`.
+4. Run `TAUWRIGHT.cmd`.
 
-The portable archive includes the Node runtime and TAURIGHT's verified runtime dependencies. No package-registry account, global package install, or publish/login flow is required.
+The portable archive includes the Node runtime and TAUWRIGHT's verified runtime dependencies. No package-registry account, global package install, or publish/login flow is required.
 
 ### Git checkout
 
-TAURIGHT tracks its verified runtime dependencies directly in the repository. A Git checkout therefore needs no registry install step. `TAURIGHT.cmd` performs a safe `git pull --ff-only` before launch when it detects a `.git` checkout, so TAURIGHT code and the verified Patchright runtime advance together. If the pull cannot fast-forward, TAURIGHT keeps the current verified runtime and starts normally.
+TAUWRIGHT tracks its verified runtime dependencies directly in the repository. A Git checkout therefore needs no registry install step. `TAUWRIGHT.cmd` performs a safe `git pull --ff-only` before launch when it detects a `.git` checkout, so TAUWRIGHT code and the verified Patchright runtime advance together. If the pull cannot fast-forward, TAUWRIGHT keeps the current verified runtime and starts normally.
 
 `package.json` is kept as runtime dependency metadata, not as a registry distribution contract. Official releases are built from the same Git-tracked runtime and published as GitHub Release assets.
 
-TAURIGHT uses the default supported browser channel unless another Patchright-supported channel is selected with `PATCHRIGHT_CHANNEL`.
+TAUWRIGHT uses the default supported browser channel unless another Patchright-supported channel is selected with `PATCHRIGHT_CHANNEL`.
 
 ## Persistent data
 
-By default TAURIGHT keeps persistent user data outside the package installation directory:
+By default TAUWRIGHT keeps persistent user data outside the package installation directory:
 
 - Windows: `%LOCALAPPDATA%\TAURIGHT`
 - macOS: `~/Library/Application Support/TAURIGHT`
@@ -148,9 +148,9 @@ The first time each lane is created, it is copied from the canonical profile. La
 
 ## Dependency update policy
 
-TAURIGHT does **not** query a package registry or mutate its dependencies at startup.
+TAUWRIGHT does **not** query a package registry or mutate its dependencies at startup.
 
-Each TAURIGHT release pins a Patchright version that is tested with that release. The verified runtime is committed with TAURIGHT itself, so one Git fast-forward updates the application and browser runtime together. Browser profiles and persistent lanes remain outside the application directory, so replacing or updating TAURIGHT does not delete login state.
+Each TAUWRIGHT release pins a Patchright version that is tested with that release. The verified runtime is committed with TAUWRIGHT itself, so one Git fast-forward updates the application and browser runtime together. Browser profiles and persistent lanes remain outside the application directory, so replacing or updating TAUWRIGHT does not delete login state.
 
 ## MCP tools
 
@@ -175,40 +175,40 @@ The public MCP exposes local browser operations:
 
 ## Quick MCP configuration
 
-Run TAURIGHT over stdio:
+Run TAUWRIGHT over stdio:
 
 ```json
 {
   "mcpServers": {
-    "tauright": {
+    "tauwright": {
       "command": "node",
-      "args": ["/absolute/path/to/TAURIGHT/bin/tauright-mcp.mjs"]
+      "args": ["/absolute/path/to/TAUWRIGHT/bin/tauright-mcp.mjs"]
     }
   }
 }
 ```
 
-For the Windows portable release, point your MCP configuration at the extracted `TAURIGHT.cmd` or directly at its bundled runtime and `bin/tauright-mcp.mjs`.
+For the Windows portable release, point your MCP configuration at the extracted `TAUWRIGHT.cmd` or directly at its bundled runtime and `bin/tauright-mcp.mjs`.
 
 ## Project status
 
-TAURIGHT is currently **0.2.x**. Session, lane, profile persistence, tab control, snapshots, actions, screenshots, and release-pinned Patchright runtime updates are exercised in real workflows.
+TAUWRIGHT is currently **0.2.x**. Session, lane, profile persistence, tab control, snapshots, actions, screenshots, and release-pinned Patchright runtime updates are exercised in real workflows.
 
 Issues and focused pull requests are welcome at the public repository.
 
 ## Upstream
 
-TAURIGHT uses **Patchright** as its browser automation dependency. Patchright is maintained independently and is distributed under Apache-2.0. See `THIRD_PARTY_NOTICES.md` for attribution.
+TAUWRIGHT uses **Patchright** as its browser automation dependency. Patchright is maintained independently and is distributed under Apache-2.0. See `THIRD_PARTY_NOTICES.md` for attribution.
 
 ## Distribution
 
-TAURIGHT is distributed as a **TAU-BREATH** project under **TAU GROUP / DPA.network**.
+TAUWRIGHT is distributed as a **TAU-BREATH** project under **TAU GROUP / DPA.network**.
 
 ### Distribution policy: GitHub Releases only
 
-**TAURIGHT does not use npm as a distribution channel.**
+**TAUWRIGHT does not use npm as a distribution channel.**
 
-We deliberately avoid registry-centric publishing because of software supply-chain risk, authentication friction, and unnecessary dependence on an additional publishing gate. TAURIGHT's canonical public source and release artifacts live on GitHub, with portable release archives and SHA-256 checksums published through GitHub Releases.
+We deliberately avoid registry-centric publishing because of software supply-chain risk, authentication friction, and unnecessary dependence on an additional publishing gate. TAUWRIGHT's canonical public source and release artifacts live on GitHub, with portable release archives and SHA-256 checksums published through GitHub Releases.
 
 **No npm publishing. No runtime registry checks. GitHub Releases is the canonical distribution channel.**
 
@@ -216,3 +216,7 @@ We deliberately avoid registry-centric publishing because of software supply-cha
 Freedom without surveillance, protection for everyone.
 
 [🌐 dpa.network](https://dpa.network) · [📧 contact@dpa.network](mailto:contact@dpa.network) · [💬 Matrix](https://matrix.to/#/#dpa_network:matrix.org) · [📢 Telegram](https://t.me/dpa_network)
+
+## Rename compatibility
+
+TAUWRIGHT is the new product name. The legacy `TAURIGHT.cmd`, `bin/tauright-mcp.mjs`, data directory and MCP tool names are retained for existing integrations. New `TAUWRIGHT_*` environment variables take precedence over the legacy aliases when launching the MCP server. Existing data is not moved.

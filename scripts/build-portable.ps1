@@ -5,11 +5,11 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$stage = Join-Path $OutDir "TAURIGHT-v$Version-win-x64"
+$stage = Join-Path $OutDir "TAUWRIGHT-v$Version-win-x64"
 $zip = "$stage.zip"
 
 if (-not (Test-Path (Join-Path $root "node_modules"))) {
-  throw "node_modules is missing. Build from a verified TAURIGHT workspace."
+  throw "node_modules is missing. Build from a verified TAUWRIGHT workspace."
 }
 
 $node = (Get-Command node.exe -ErrorAction Stop).Source
@@ -33,7 +33,8 @@ $files = @(
   "README.hi.md",
   "THIRD_PARTY_NOTICES.md",
   ".env.example",
-  "TAURIGHT.cmd"
+  "TAURIGHT.cmd",
+  "TAUWRIGHT.cmd"
 )
 
 foreach ($item in $files) {

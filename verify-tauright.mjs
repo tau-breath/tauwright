@@ -11,8 +11,8 @@ child.stderr.on("data", d => stderr += d);
 setTimeout(() => child.kill("SIGTERM"), 1500);
 child.on("exit", code => {
   if (code && code !== 0) {
-    console.error(stderr || `TAURIGHT MCP exited with ${code}`);
+    console.error(stderr || `TAUWRIGHT MCP exited with ${code}`);
     process.exit(code);
   }
-  console.log("TAURIGHT MCP boot smoke test: OK");
+  console.log("TAUWRIGHT MCP boot smoke test: OK");
 });
